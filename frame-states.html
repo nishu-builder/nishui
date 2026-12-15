@@ -1,0 +1,323 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NishUI · Scenario lab</title><style>body{margin:3vw auto;max-width:960px;padding:0 12px;background:radial-gradient(ellipse at top,#1b3838,#091316 70%);min-height:94vh}</style><div id="moo-reference">
+<style>
+#moo-reference{background:#111e22;color:#f2f6f2;font:14px/1.4 system-ui,sans-serif;border-radius:14px;overflow:hidden;container-type:inline-size;--mint:#8ee4c3}
+#moo-reference *{box-sizing:border-box}
+#moo-reference header,#moo-reference footer{padding:16px 20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+#moo-reference header strong{font-size:17px;font-weight:550;letter-spacing:-.4px;margin-right:auto}
+#moo-reference header label{display:flex;gap:6px;align-items:center;color:#afc5c6;font-size:12px}
+#moo-reference select{font:14px system-ui;background:#203439;color:#effbf7;border:1px solid #385257;padding:7px;border-radius:7px;max-width:100%}
+#moo-reference .scene{background:radial-gradient(ellipse at 10% 80%,#334941,transparent 64%),radial-gradient(ellipse at 90% 20%,#514132,transparent 60%),#1e2b30;padding:24px 3%;display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+#moo-reference .pair{display:flex;justify-content:center;gap:3%;align-items:start}
+#moo-reference .section{width:43%;max-width:340px}
+#moo-reference .tag{font:500 11px/1.5 system-ui;letter-spacing:1.3px;text-transform:uppercase;color:#d4e1dc;margin-bottom:8px;display:flex;justify-content:space-between}
+#moo-reference .tag span{text-transform:none;letter-spacing:0;color:#c4d3ce}
+#moo-reference .box,#moo-reference .cell{background:#070e12;padding:2px;position:relative;font:14px Georgia,serif;color:#fff;text-shadow:0 1px 2px #000}
+#moo-reference .track{position:relative;background:#102126;overflow:hidden}
+#moo-reference .track i{display:block;height:100%;position:absolute;top:0}
+#moo-reference .track+.track{margin-top:2px}
+#moo-reference .track b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:400}
+#moo-reference .slots{display:flex;gap:4px;margin-top:3px}
+#moo-reference .slots i{flex:1;height:5px}
+#moo-reference .name{position:absolute;top:4px;left:5px;right:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#moo-reference .grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+#moo-reference .group{min-width:0;margin:auto;width:100%}
+#moo-reference .cell{padding:1px;min-height:48px;width:100%;min-width:0;overflow:hidden}
+#moo-reference .cell .track{height:calc(100% - 5px)}
+#moo-reference .spells{position:absolute;bottom:8px;left:4px;display:flex;gap:2px}
+#moo-reference .spell{position:relative;width:clamp(15px,3.3cqw,26px);aspect-ratio:1;display:grid;place-items:center;font:bold 12px system-ui;color:white;text-shadow:0 1px 2px #000}
+#moo-reference .status{position:absolute;right:4px;top:4px}
+#moo-reference .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:#ceddd9}
+#moo-reference .legend span{display:inline-flex;gap:6px;align-items:center}
+#moo-reference .legend i{width:10px;height:10px;border-radius:2px}
+#moo-reference footer{font-size:13px;align-items:start}
+#moo-reference footer strong{color:var(--mint);font-weight:500}
+#moo-reference .detail{flex:1 1 230px;color:#dae6e4}
+@container(max-width:560px){
+ #moo-reference .pair{display:grid;grid-template-columns:1fr;gap:14px}
+ #moo-reference .section{width:100%;margin:auto}
+ #moo-reference .cell{font-size:11px;min-height:47px}
+ #moo-reference header{gap:8px;padding:12px}
+ #moo-reference header strong{width:100%}
+ #moo-reference header label{flex-wrap:wrap}
+ #moo-reference .scene{padding:16px 3%;gap:16px}
+}
+#moo-reference{border:1px solid #284247;background:#0d1c21;box-shadow:0 14px 52px #02090c66;color-scheme:dark}
+#moo-reference header strong{font:400 26px Georgia,serif;letter-spacing:-.7px}
+#moo-reference [hidden]{display:none!important}
+#moo-reference .rail,#moo-reference .clock{display:flex;gap:6px;align-items:center;padding:0 20px 16px;flex-wrap:wrap}
+#moo-reference .clock{padding:12px 20px;background:#13262b;font-size:13px}
+#moo-reference button{border:1px solid #345054;background:transparent;border-radius:6px;font:500 13px/1.4 system-ui;color:#c1d6d7;padding:7px 11px;cursor:pointer}
+#moo-reference button:hover{background:#203e42}
+#moo-reference :focus-visible{outline:2px solid #ffcf83;outline-offset:2px}
+#moo-reference button[aria-pressed=true]{background:#1c4b42;border-color:#357264;color:var(--mint)}
+#moo-reference input{accent-color:var(--mint);min-width:60px}
+#moo-reference .clock input{flex:1}
+#moo-reference output{color:#ffcf83;font-variant-numeric:tabular-nums;text-align:right;min-width:48px}
+#moo-reference .quiet{color:#9eb9bd;font-size:12px}
+#moo-reference .planner{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#moo-reference .panel{min-width:0;background:#06151bdd;padding:18px;border-radius:7px}
+#moo-reference h2{font:400 23px Georgia,serif;margin:0 0 16px;color:#fff2db}
+#moo-reference .row{background:#162b31;display:flex;align-items:center;gap:8px;padding:11px;margin:4px 0;justify-content:space-between}
+#moo-reference .row strong{font-size:13px;font-weight:500;color:var(--mint);display:block}
+#moo-reference .row button{flex:none}
+#moo-reference .row.done strong,#moo-reference .row.done output{color:#89a2a3}
+#moo-reference .supply{display:block}
+#moo-reference .supply label{display:flex;align-items:center;gap:12px}
+#moo-reference .supply input{width:100%}
+#moo-reference .supply output{min-width:95px}
+#moo-reference .planner p{color:#b6cacc;font-size:13px}
+#moo-reference .planner .tag{margin:14px 0 5px}
+#moo-reference .scene{background:radial-gradient(ellipse at 25% 55%,#26433799,transparent 70%),linear-gradient(155deg,#25343a,#324336 55%,#273337);gap:var(--gap,24px)}
+#moo-reference .grid{grid-template-columns:repeat(var(--cols,5),minmax(0,1fr))}
+#moo-reference .tag{letter-spacing:1.6px}
+#moo-reference .section{max-width:var(--frame-width,340px)}
+#moo-reference .legend{justify-content:center}
+#moo-reference .clock .quiet{margin-left:auto}
+#moo-reference .spell{max-height:40%;max-width:22px}
+#moo-reference .cell .track:first-child{height:calc(100% - 5px)}
+#moo-reference footer{border-top:1px solid #345054}
+#moo-reference .hint{padding:0 20px 16px}
+@container(max-width:670px){
+ #moo-reference .planner{grid-template-columns:minmax(0,1fr)}
+ #moo-reference .rail,#moo-reference .clock{padding:10px 12px}
+ #moo-reference header{padding-bottom:2px}
+ #moo-reference .rail button{font-size:12px;padding:6px 8px}
+ #moo-reference .clock .quiet{display:none}
+ #moo-reference .panel{padding:12px}
+ #moo-reference .spells{bottom:6px}
+ #moo-reference .status{top:auto;bottom:5px}
+}
+
+</style>
+<header><strong>NishUI · Scenario lab</strong>
+<label>Scene <select aria-label="Scene"></select></label>
+<label>Group <select aria-label="Group size"><option value="5">Party · 5</option><option value="10">Raid · 10</option><option value="20" selected>Raid · 20</option><option value="40">Raid · 40</option></select></label>
+</header>
+<nav class="rail" aria-label="Quick scenarios"></nav>
+<div class="clock"><button type="button">Play</button><input type="range" min="0" max="100" value="45" aria-label="Elapsed progress"><output></output><span class="quiet">Drag to inspect timing</span></div>
+<div class="scene">
+ <div class="planner" hidden></div>
+ <div class="pair"><div class="section"><div class="tag">Rowan<span id="moo-alpha"></span></div><div id="moo-self"></div></div>
+ <div class="section"><div class="tag">Target<span id="moo-target-type"></span></div><div id="moo-target"></div></div></div>
+ <div class="group"><div class="tag">NishUI<span id="moo-size"></span></div><div class="grid"></div></div>
+ <div class="legend"></div>
+</div>
+<footer aria-live="polite"><strong></strong><div class="detail"></div></footer>
+<div class="quiet hint">Illustrative states · Uses shipped defaults. Changes stay in this page.</div>
+<script>
+(()=>{
+const host=document.getElementById('moo-reference'), q=s=>host.querySelector(s);
+const cfg={"colors": {"health": "rgba(31,143,92,1)", "mana": "rgba(26,99,194,1)", "energy": "rgba(252,204,36,1)", "rage": "rgba(230,64,51,1)", "heal": "rgba(156,240,161,1)", "spend": "rgba(173,110,247,1)", "clear": "rgba(219,255,247,1)", "cast": "rgba(255,204,82,1)", "combo": "rgba(255,115,15,1)", "rule": "rgba(255,255,255,1.0)", "hint": "rgba(237,178,105,0.82)", "innervate": "rgba(173,222,255,1)", "gcd": "rgba(89,255,255,1)", "mine": "rgba(92,235,227,1)", "other": "rgba(135,255,184,1)", "shield": "rgba(64,224,255,1)", "aggro": "rgba(255,61,41,1.0)", "castEdge": "rgba(140,255,235,0.9)", "selected": "rgba(255,242,184,0.72)", "failed": "rgba(184,189,196,1.0)"}, "dims": {"5": [124, 64], "10": [112, 54], "20": [92, 54], "40": [76, 37]}, "delay": 5, "width": 246, "combat": 0.85, "idle": 0.7, "raid": 0.95, "rest": 0.7, "range": 0.38, "clearLine": "rgba(107,194,255,1)", "innervateLine": "rgba(10,117,255,1)", "gap": 24, "columns": 5, "maul": "rgba(255,184,31,1.0)", "swing": "rgba(230,245,255,0.9)", "supplies": [{"id": 11371, "goal": 3, "name": "Dark Iron Bar"}, {"id": 12810, "goal": 20, "name": "Enchanted Leather"}, {"id": 14342, "goal": 3, "name": "Mooncloth"}, {"id": 15407, "goal": 4, "name": "Cured Rugged Hide"}]}, c=cfg.colors, [scene,size]=host.querySelectorAll('select');
+const scenes={
+ encounter:['Raid damage','Scrub through a hit, healing and recovery. The selected tank stays in view.'],
+ revive:['Incoming resurrection','A gold RES replaces the skull during Revive. The dead player’s name keeps its class color.'],
+ combo:['Clearcasting + Innervate','Clearcasting takes color priority. Both timers keep moving. Spend the free cast to reveal Innervate.'],
+ maul:['Maul queued','Gold marks the next empowered swing. The indicator clears when the attack lands.'],
+ plan:['Dungeon checklist','A pin persists after the run. Defeated bosses dim their drops. This example uses sample upgrade scores.'],
+ shop:['Shopping list','Set each held quantity to the goal. Lower it again to simulate using a supply.'],
+ quiet:['In combat · quiet','The amber edge returns after '+cfg.delay+' seconds without casting. Tank threat has a red edge.'],
+ gift:['Missing Mark','The Gift reminder sits left of the bars while Mark and Gift are both missing.'],
+ dawn:['Argent Dawn','The trinket reminder appears in eligible areas while your Commission is in your bags.'],
+ hidden:['Full · auto-hide','With hide-when-full enabled, health and mana disappear while you are rested.'],
+ rest:['Out of combat','The player and group fade. Target and focus keep their normal brightness.'],
+ cast:['Casting Regrowth','The violet segment previews mana cost. The recipient gets a mint outline and a filling radial icon.'],
+ instant:['Just cast Rejuvenation','A gold outline briefly marks the recipient. Cyan tracks the global cooldown and the white line tracks mana regeneration.'],
+ queue:['Queued heal','The queued recipient gets a gold strip and a bright spell icon.'],
+ hot:['Active heals','Regrowth and Rejuvenation dim as they expire. Amber underlines mark lower ranks. Wild Growth occupies the third slot.'],
+ channel:['Tranquility','The channel bar drains. Dim icons indicate estimated coverage.'],
+ clear:['Clearcasting','A near-white mint fill means the next eligible spell is free. The ice-blue line tracks remaining time.'],
+ innervate:['Innervate','Pale sky blue mana with an electric-blue line showing the remaining duration.'],
+ cat:['Cat form','Thin mana above energy, with orange combo points below.'],
+ bear:['Bear form','Thin mana above rage. Empty combo points stay hidden.'],
+ dispel:['Debuffs','Curse and poison appear on the right of group frames. The player can also see disease and magic.'],
+ ready:['Ready check','Ready, declined and waiting temporarily replace role badges.'],
+ status:['Unavailable allies','Distance fades a frame. Dead names retain class color. A rejected heal flashes gray.'],
+ enemy:['Hostile target','A marked elite with a cast in progress and your debuffs above its health.'],
+ focus:['Focus','The focus portrait stays on the left. The smaller bar is its target.']
+};
+for(const [k,v] of Object.entries(scenes))scene.add(new Option(v[0],k));
+const names='Briar Tallow Rowan Aster Fern Cloud Vale Clover Hazel Fenn Moss Reed Linden Ember Thorn Willow Finch Alder Gale Laurel'.split(' ');
+const classes=['#c79c6e','#c79c6e','#ff7d0a','#ff7d0a','#3fc7eb','#ff7d0a','#0070de','#ff7d0a','#fff569','#c79c6e','#c79c6e','#fff569','#fff','#0070de','#3fc7eb','#f58cba','#9482c9','#f58cba','#3fc7eb','#abd473'];
+const seg=(x,w,color,h='100%',y=0)=>'<i style="left:'+x+'%;width:'+w+'%;background:'+color+';height:'+h+';top:'+y+'"></i>';
+const bar=(h,v,color,extra='')=>'<div class="track" style="height:'+h+'px">'+seg(0,v,color)+extra+'</div>';
+const tint=(color)=>'color-mix(in srgb,'+color+' 78%,black)';
+const glyph=(symbol,color,dim=0,low=false)=>'<span class="spell" style="background:conic-gradient(#061017b8 '+dim+'%,transparent 0),radial-gradient(circle at 40% 40%,'+color+',#111720);box-shadow:inset 0 -2px '+(low?c.hint:'transparent')+'">'+symbol+'</span>';
+const rg=glyph('✳','#5ece54',25),rj=glyph('✿','#cb53de',53),wg=glyph('❧','#4ec99b',30);
+// Shared sample stock links the task view and shopping list.
+const stock={}, initial={11371:3,12810:12,14342:2,15407:2};
+let pinned=true, defeated=false, inRun=true;
+const plan=q('.planner');
+const missing=()=>cfg.supplies.filter(item=>stock[item.id]<item.goal);
+function resetPlan(){
+ Object.assign(stock,initial);
+ draw();
+}
+function shopping(){
+ const rows=missing();
+ q('.missing').innerHTML=rows.map(({id,name,goal})=>`<div class="row"><strong>${name}</strong><output>× ${goal-stock[id]}</output></div>`).join('')||'<p>Supplies covered. The shopping list stays closed.</p>';
+ for(const {id,goal} of cfg.supplies){
+  q('#held-'+id).value=stock[id]+' / '+goal+' held';
+  q('#stock-'+id).closest('.row').classList.toggle('done',stock[id]>=goal);
+ }
+ q('.count').textContent=rows.length+' missing';
+}
+function drawPlanner(shop){
+ const showRun=()=>`<div class="row"><div><strong>Faith Healer’s Boots</strong><span class="quiet">Warchief Rend Blackhand</span></div>
+ <button data-op="pin" aria-pressed="${pinned}">${pinned?'Unpin':'Pin'}</button></div>`;
+ const task=(title,detail,done=false)=>`<div class="row ${done?'done':''}"><div><strong>${title}</strong><span class="quiet">${detail}</span></div></div>`;
+ if(shop){
+  plan.innerHTML=`<div class="panel"><h2>Anthion’s Strange Request</h2>
+    <p>Adjust inventory in bags and bank. The goals come from the gear planner’s dungeon set materials.</p>
+    ${cfg.supplies.map(({id,name,goal})=>`<div class="row supply"><label><strong>${name}</strong><output for="stock-${id}" id="held-${id}"></output></label><input id="stock-${id}" aria-label="${name} held" type="range" min="0" max="${goal}" value="${stock[id]}"></div>`).join('')}
+    <button data-op="reset">Reset stock</button></div>
+    <div class="panel"><div class="tag">Auction House<span>/nish shop</span></div><h2>Shopping · <span class="count"></span></h2><div class="missing" aria-live="polite"></div><p>Only missing quantities appear. In game, Auctionator can search for these items. Purchases are manual.</p><button data-op="return">Back to pins</button></div>`;
+  for(const {id} of cfg.supplies)q('#stock-'+id).oninput=e=>{stock[id]=+e.target.value;shopping()};
+  shopping();
+  return;
+ }
+ plan.innerHTML=`<div class="panel"><div class="tag">NishGear<span>/nish drops ubrs</span></div>
+   <h2>Upper Blackrock Spire</h2>${showRun()}
+   <p>Pin to keep the boots on your list after leaving. Mark the boss defeated to see how the current run changes.</p>
+   <button data-op="zone">${inRun?"Leave dungeon":"Enter UBRS"}</button>
+   <button data-op="kill" ${inRun?"":"hidden"} aria-pressed="${defeated}">${defeated?'Reset encounter':'Defeat Rend'}</button>
+   <div class="tag">Quest chain</div>
+   ${task('Proof of Life','Hand in to Anthion Harmon · EPL 26, 11.6')}
+   <p>Next up · Anthion’s Strange Request</p>
+   <button data-op="stock">Check supplies →</button></div>
+   <div class="panel"><div class="tag">Zone checklist<span>/nish todo</span></div><h2>To-do</h2>
+   ${inRun||pinned?`<div class="tag">${inRun?'Upgrades':'Pinned drops'}</div>
+   ${task('Faith Healer’s Boots',inRun&&defeated?'Defeated · Warchief Rend Blackhand':pinned?'Pinned · Warchief Rend Blackhand':'Automatic · Warchief Rend Blackhand',inRun&&defeated)}`:''}
+   ${inRun?task('Tribal War Feathers','Gyth · +78.4%')+task('Tooth of Gnarr','General Drakkisath · +29.1%'):''}
+   <div class="tag">Shopping</div>${task('Dungeon set supplies',missing().length?missing().length+' materials needed':'Supplies covered',!missing().length)}
+   </div>`;
+}
+plan.onclick=e=>{
+ const op=e.target.dataset.op;
+ if(op==='reset')return resetPlan();
+ if(op==='pin')pinned=!pinned;
+ if(op==='zone')inRun=!inRun;
+ if(op==='kill')defeated=!defeated;
+ if(op==='stock'||op==='return')return choose(op==='stock'?'shop':'plan');
+ if(op)draw();
+};
+Object.assign(stock,initial);
+
+host.style.setProperty('--gap',cfg.gap+'px');
+host.style.setProperty('--cols',cfg.columns);
+host.style.setProperty('--frame-width',cfg.width*1.32+'px');
+const clock=q('.clock'), slider=q('.clock input'), play=q('.clock button');
+const timed=['encounter','revive','combo','maul','cat','bear','cast','channel','instant','enemy','clear','innervate','dispel'];
+let animation;
+function stop(){
+ cancelAnimationFrame(animation);
+ animation=null;
+ play.textContent='Play';
+}
+function choose(k){
+ stop();scene.value=k;slider.value=45;changed();
+}
+for(const [id,name] of Object.entries({encounter:'Damage',queue:'Queued',cast:'Cast',revive:'Revive',combo:'Mana procs',maul:'Maul',plan:'To-do',shop:'Shopping'})){
+ const button=document.createElement('button');
+ button.textContent=name;button.dataset.key=id;button.onclick=()=>choose(id);
+ q('.rail').append(button);
+}
+slider.oninput=()=>{stop();draw()};
+play.onclick=()=>{
+ if(animation)return stop();
+ if(+slider.value===100)slider.value=0;
+ const start=performance.now()-slider.value*45;
+ play.textContent='Pause';
+ function tick(time){
+  const value=Math.min(100,Math.round((time-start)/45));
+  if(+slider.value!==value){slider.value=value;draw()}
+  if(value>=100)stop();else animation=requestAnimationFrame(tick);
+ }
+ animation=requestAnimationFrame(tick);
+};
+function draw(){
+ const k=scene.value,n=+size.value,[w,h]=cfg.dims[n],idle=['rest','ready','focus','gift','dawn','hidden'].includes(k),a=idle?cfg.idle:cfg.combat,b=idle?cfg.rest:cfg.raid;
+ const p=+slider.value,shoppingScene=k==='shop',planning=shoppingScene||k==='plan';
+ plan.hidden=!planning;
+ for(const selector of ['.pair','.group','.legend'])q(selector).hidden=planning;
+ size.parentElement.hidden=planning;
+ clock.hidden=!timed.includes(k);q('.clock output').textContent=p+'%';
+ for(const button of host.querySelectorAll('.rail button'))button.setAttribute('aria-pressed',button.dataset.key===k);
+ q('footer strong').textContent=scenes[k][0];q('.detail').textContent=scenes[k][1];
+ if(planning)return drawPlanner(shoppingScene);
+ const reviving=k==='revive'&&p<100, clear=k==='clear'&&p<100||k==='combo'&&p<60;
+ const innervate=['innervate','combo'].includes(k)&&p<100;
+ const casting=k==='cast'&&p<100,chan=k==='channel'&&p<100,cat=k==='cat',form=cat||k==='bear'||k==='maul',full=idle||k==='quiet',enemy=k==='enemy',focus=k==='focus';
+ const legend=new Map(),key=(label,color)=>{legend.set(label,color);return color};
+ const box=(s,alpha=1)=>'<div class="box" style="opacity:'+alpha+'">'+s+'</div>';
+ const caption=t=>'<span class="name">'+t+'</span>';
+ const cast=(t,v)=>bar(17,v,c.cast,'<b>'+t+'</b>');
+ const damage=i=>100-(35+i*11%48)*Math.min(1,p/25,(100-p)/60);
+ const playerHP=k==='encounter'?damage(2):full?100:68;
+ const tankHP=k==='encounter'?damage(0):idle?100:56;
+ let hp=bar(24,playerHP,c.health,(full||k==='encounter'?'':seg(playerHP,13,c.heal))+(k==='dispel'?caption('☠　✧　✚　☣'):''));
+ let mp=bar(form?8:28,full?100:77,clear?c.clear:innervate?c.innervate:c.mana,
+ casting||reviving?seg(62,15,c.spend):k==='instant'?seg(p,.8,c.rule)+seg(0,100-p,c.gcd,'4px','calc(100% - 4px)'):
+ (innervate?seg(99-p*.99,.8,cfg.innervateLine):'')+(clear?seg(k==='combo'?99-p*1.65:99-p*.99,.8,cfg.clearLine):''));
+ if(form){
+  const queued=k==='maul'&&p<100;
+  mp+=bar(26,cat?78:42,cat?c.energy:c.rage,seg(0,p,queued?cfg.maul:cfg.swing,'3px','calc(100% - 3px)')+(queued?'<b style="justify-content:end;padding-right:4px;color:#ffcf83">✦ Maul</b>':''));
+ }
+ if(cat)mp+='<div class="slots">'+[1,2,3,4,5].map(i=>'<i style="background:'+(i<=3?c.combo:'#222b2e')+'"></i>').join('')+'</div>';
+ q('#moo-self').innerHTML=box((k==='quiet'?'<div style="position:absolute;inset:1px 2px auto;height:1px;background:'+c.hint+'"></div>':'')+hp+mp,a)+(casting||chan||reviving?box(cast(chan?'Tranquility':reviving?'Revive':'Regrowth',chan?100-p:p)):'');
+ if(k==='hidden')q('#moo-self').innerHTML='';
+ if(k==='gift'||k==='dawn'){
+  q('#moo-self').style.display='grid';
+  q('#moo-self').style.gridTemplateColumns='auto 1fr';
+  q('#moo-self').insertAdjacentHTML('afterbegin','<div style="margin:3px 5px 0 0;opacity:.65">'+(k==='gift'?glyph('❧','#a352cf'):glyph('✦','#b7a96c'))+'</div>');
+ }else q('#moo-self').style.display='block';
+ q('#moo-alpha').textContent=k==='hidden'?'Hidden':Math.round(a*100)+'%';
+ q('#moo-target-type').textContent=focus?'Focus':enemy?'Elite':'Warrior';
+ const portrait='<div style="position:relative;border-radius:50%;background:radial-gradient(circle at 40% 30%,#a58a60,#342923);width:48px;flex:none;display:grid;place-items:center;font-size:26px">'+(enemy?'♜<span style="position:absolute;bottom:-1px;right:-2px;display:grid;place-content:center;width:29px;height:29px;border-radius:50%;border:1px solid #ffbf4a;background:#091114;color:#ffd485;font:10px/1 sans-serif;text-align:center">62</span>':'♞')+'</div>';
+ q('#moo-target').innerHTML=(enemy?'<div style="display:flex;gap:2px">'+glyph('☾','#8e6fb8')+glyph('✹','#d97429')+'</div>':'')+box('<div style="display:flex;gap:4px">'+(focus?portrait:'')+'<div style="flex:1">'+bar(42,tankHP,enemy?c.health:tint(classes[0]),caption(enemy?'☠　Ashwing':'◈　★　Briar')+(idle||enemy||casting||tankHP>76?'':seg(tankHP,24,c.heal)))+bar(10,44,enemy?c.mana:c.rage)+'</div>'+(focus?'':portrait)+'</div>',.85)+(enemy?box(cast('Wrath',p)):focus?box(bar(22,61,c.health,caption('Fenn')),.85):'');
+ q('#moo-size').textContent=w+' × '+h+'  ·  '+Math.round(b*100)+'%';
+ q('.group').style.maxWidth=w*cfg.columns*1.32+'px';
+ let cards='';
+ for(let i=0;i<n;i++){
+  const j=i%20,dead=(k==='status'||reviving)&&i===1,offline=k==='status'&&i===3,far=i===4&&!idle,heal=!idle&&i===(casting?1:0)&&!enemy,recipient=i===1&&['cast','queue','instant'].includes(k);
+  const amount=dead||offline?0:k==='revive'&&i===1?30:k==='encounter'?damage(i):idle?100:i===0&&!enemy?tankHP:i===2?playerHP:heal?56:32+(i*37)%69;
+  let edge='#060d10',icons='',effect='',status='';
+  if(i===0&&!enemy&&!focus)edge=key('Selected',c.selected);
+  if(k==='quiet'&&i===1)edge=key('Threat',c.aggro);
+  if(recipient)edge=casting?key('Casting',c.castEdge):key(k==='queue'?'Queued':'Recent heal',c.selected);
+  if(offline)edge=key('Rejected',c.failed);
+  if(heal&&amount<=76)effect=seg(amount,14,key('Your heal',c.mine))+seg(amount+14,10,key('Other heals',c.other));
+  if(!idle&&i===2)effect+=seg(64,36,key('Shield',c.shield),'3px');
+  if(k==='hot'||casting||k==='instant'||k==='queue'||chan){
+   if(i===0)icons=rg+rj+(k==='hot'?wg:'');
+   if(i===1)icons=casting?glyph('✳','#5ece54',100-p):k==='queue'?glyph('✳','#5ece54',0):k==='instant'?rj:glyph('✳','#a4db46',30,true);
+   if(k==='hot'&&i===2)icons=glyph('✿','#ef893f',38,true)+wg;
+   if(chan&&i<5)icons+='<span style="opacity:'+(i===2?1:.52)+'">'+glyph('≈','#72bdff',32)+'</span>';
+  }
+  if(dead||offline)icons=reviving?'<b style="color:#ffd36a">RES</b>':dead?'☠':'Offline';
+  if(k==='dispel'&&i<2&&p<100)status='<span class="status" style="color:'+(i?'#aaff54':'#ed9eff')+'">'+glyph(i?'☣':'☾',i?'#aaff54':'#ed9eff',p)+'</span>';
+  const role=k==='ready'?['✓ ','✕ ','? ','✓ ','✓ '][i%5]:j===0?'◈ ':j===2?'✚ ':'';
+  const name=(i<20?names[j]:'Ally '+(i+1));
+  const power=j<2?c.rage:[8,11].includes(j)?c.energy:c.mana;
+  cards+='<div class="cell" style="aspect-ratio:'+w+'/'+h+';background:'+edge+';opacity:'+b*(far?cfg.range:1)+'"><div class="track">'+seg(0,amount,tint(classes[j]))+effect+'</div>'+bar(3,dead||offline?0:100-(i*19+35)%89,power)+caption('<span style="color:'+(dead?classes[j]:'#fff')+'">'+role+(i===0?'<span style="color:#ffd36b">♛ </span>':'')+name+'</span>')+status+(recipient&&k==='queue'?'<div style="position:absolute;top:1px;left:2px;right:2px;height:3px;background:#ffb82e"></div>':'')+'<div class="spells">'+icons+'</div></div>';
+ }
+ q('.grid').innerHTML=cards;
+ q('.legend').innerHTML=[...legend].map(([t,v])=>'<span><i style="background:'+v+'"></i>'+t+'</span>').join('');
+}
+function restore(s){
+ stop();
+ const m=s?.modelContent||{};
+ if(Object.hasOwn(scenes,m.scene))scene.value=m.scene;
+ if(Object.hasOwn(cfg.dims,m.size))size.value=m.size;
+ draw()
+}
+function changed(){
+ draw();
+ window.openai?.setWidgetState?.({modelContent:{scene:scene.value,size:size.value},privateContent:null})?.catch(()=>{});
+}
+scene.onchange=()=>choose(scene.value);
+size.onchange=changed;
+window.addEventListener('openai:set_globals',e=>{if(e.detail?.globals?.widgetState)restore(e.detail.globals.widgetState)});
+restore(window.openai?.widgetState);
+})();
+</script>
+</div>
