@@ -1,6 +1,6 @@
 # NishUI Studio
 
-[Open Studio](https://nishu-builder.github.io/nishui/) · [Download NishUI 0.2.1-beta.52](https://nishu-builder.github.io/nishui/NishUI.zip) · [Scenario guide](https://nishu-builder.github.io/nishui/frame-states.html)
+[Open Studio](https://nishu-builder.github.io/nishui/) · [Download NishUI 0.2.1-beta.53](https://nishu-builder.github.io/nishui/NishUI.zip) · [Scenario guide](https://nishu-builder.github.io/nishui/frame-states.html)
 
 Extract the five addon folders into `_forever_/Interface/AddOns` and restart WoW Forever.
 
